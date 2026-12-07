@@ -223,7 +223,7 @@ select,input[type=search]{font:inherit;border:1px solid var(--line);border-radiu
 </div></header>
 <main class="wrap" id="app"></main>
 
-<script src="bank.js?v=b442a62b"></script>
+<script src="bank.js?v=80fa73e9"></script>
 <script>
 function escapeHtml(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -339,11 +339,11 @@ function renderText(text) {
 
 const B = window.BANK;
 const STUDY = 'https://eliorch.github.io/ossum/';
-const TPAGE = {"intro": "intro.html", "process": "processes.html", "sched": "scheduling.html", "signals": "signals.html", "redir": "redir.html", "memory": "vmem.html", "threads": "threads.html"};
+const TPAGE = {"intro": "intro.html", "process": "processes.html", "sched": "scheduling.html", "signals": "signals.html", "redir": "redir.html", "memory": "vmem.html", "threads": "threads.html", "sync": "sync.html"};
 const TOPICS = [
   ['intro','מבוא','פרק 1 · מבוא'],['process','תהליכים','פרק 3 · תהליכים'],['sched','תזמון','פרק 4 · תזמון'],
   ['signals','סיגנלים וזומבים','פרק 5 · זומבים וסיגנלים'],['redir','exec, הפניות וצינורות','פרק 6 · הפניות וצינורות'],['memory','זיכרון וירטואלי','פרק 7 · זיכרון וירטואלי'],
-  ['threads','חוטים ומנעולים','פרק 8 · מקביליות'],['sync','סנכרון',null],['deadlock','קיפאון',null],['disk','דיסקים, RAID ו-SSD',null],['fs','מערכות קבצים',null]];
+  ['threads','חוטים ומנעולים','פרק 8 · מקביליות'],['sync','סנכרון','פרק 9 · סנכרון'],['deadlock','קיפאון',null],['disk','דיסקים, RAID ו-SSD',null],['fs','מערכות קבצים',null]];
 const TNAME = Object.fromEntries(TOPICS.map(t=>[t[0],t[1]]));
 const TSTUDY = Object.fromEntries(TOPICS.map(t=>[t[0],t[2]]));
 const COVERED = TOPICS.filter(t=>t[2]).map(t=>t[0]);
@@ -714,7 +714,7 @@ function quizView(){
   const q2 = S.qmode==='q2';
   const closed = t => Q.filter(q=>q.topic===t && q.type!=='open').length;
   let h = '<h1>סימולציית בוחן</h1><p class="lede">כמו הבוחן בכיתה: 5 שאלות אמריקאיות, חצי שעה. התשובות נחשפות רק כשמסיימים, ומי שעונה נכון על 3 מתוך 5 עובר את רף הבונוס.</p>';
-  h += q2 ? `<div class="notice"><b>בוחן 2 (מקביליות), לפי הרצאה 8 (27.11):</b> בערך שלושה שבועות אחרי 27.11, באותו פורמט כמו בוחן 1. עד עכשיו נלמדו חוטים, race condition, קטע קריטי, מנעולים ו-test-and-set. סמפורים, משתני תנאי וקיפאון עוד לא נלמדו, ולכן הם לא נכנסים כאן. המאגר: ${Q.filter(isQuiz2Q).length} שאלות סגורות, מתוכן ${Q.filter(q=>isQuiz2Q(q)&&q.lec).length} שנכתבו לפי הרצאות 8–9. הוא יתרחב אחרי כל הרצאה.</div>` : '<div class="notice"><b>היקף בוחן 1, לפי המרצה (הרצאה 7, 19.11):</b> כל מה שנלמד עד עכשיו, כולל התרגולים. בזיכרון וירטואלי: עד Swapping ו-page fault כולל, <b>בלי</b> מדיניות ההחלפה (OPT, FIFO, LRU, Clock). שאלות על מדיניות החלפה לא נכנסות כאן לבוחן כשבוחרים רק את נושאי בוחן 1, ומסומנות „לא בבוחן 1”. בוחני התרגול במודל ארוכים יותר (10 שאלות), אבל בבוחן עצמו יהיו 5.</div>';
+  h += q2 ? `<div class="notice"><b>בוחן 2 (מקביליות):</b> לפי הרצאות 8 ו-11, בערך ב-18.12 (כדאי לוודא במודל), באותו פורמט כמו בוחן 1. עד הרצאה 11 נלמדו: חוטים ו-pthread, race condition, מנעולים (פטרסון, TAS, CAS, fetch-and-add, ticket, TTAS, ALock), yield ו-futex, cache coherence, מנעול קוראים-כותבים ומשתני תנאי. סמפורים רק נפתחו, וקיפאון עוד לא נלמד, ולכן הם לא נכנסים כאן. המאגר: ${Q.filter(isQuiz2Q).length} שאלות סגורות, מתוכן ${Q.filter(q=>isQuiz2Q(q)&&q.lec).length} שנכתבו לפי ההרצאות והמעבדות. הוא יתרחב אחרי כל הרצאה.</div>` : '<div class="notice"><b>היקף בוחן 1, לפי המרצה (הרצאה 7, 19.11):</b> כל מה שנלמד עד עכשיו, כולל התרגולים. בזיכרון וירטואלי: עד Swapping ו-page fault כולל, <b>בלי</b> מדיניות ההחלפה (OPT, FIFO, LRU, Clock). שאלות על מדיניות החלפה לא נכנסות כאן לבוחן כשבוחרים רק את נושאי בוחן 1, ומסומנות „לא בבוחן 1”. בוחני התרגול במודל ארוכים יותר (10 שאלות), אבל בבוחן עצמו יהיו 5.</div>';
   h += `<div class="panel" style="display:grid;gap:14px">
     <div class="frow"><span class="flabel">נושאים</span>${TOPICS.map(t=>`<button class="chip tc t-${t[0]}${VIRT.includes(t[0])?'':' later'}" data-act="qtopic" data-v="${t[0]}" aria-pressed="${!q2 && S.qtopics.includes(t[0])}">${esc(t[1])}<span class="n">${closed(t[0])}</span></button>`).join('')}</div>
     <div class="frow"><span class="flabel">בחירה מהירה</span><button class="chip" data-act="qpreset" data-p="virt" aria-pressed="${!q2 && S.qtopics.length===VIRT.length && VIRT.every(t=>S.qtopics.includes(t))}">בוחן 1 · וירטואליזציה</button><button class="chip" data-act="qpreset" data-p="q2" aria-pressed="${q2}">בוחן 2 · מקביליות</button><button class="chip" data-act="qpreset" data-p="all">כל הנושאים</button></div>
@@ -724,7 +724,7 @@ function quizView(){
     <div class="panel" style="display:grid;gap:10px;margin-top:14px"><h2 style="margin:0">בלי סימולציה</h2>
       <p class="lede" style="margin:0">כל ${Q.filter(isQuizQ).length} השאלות שמתאימות לבוחן 1, כולל ${Q.filter(q=>isQuizQ(q)&&q.conv).length} גרסאות אמריקאיות של שאלות פתוחות ממבחני עבר ו-${Q.filter(q=>isQuizQ(q)&&q.lec).length} שאלות שנכתבו לפי ההרצאות.</p>
       <div class="bar" style="margin:0"><button class="btn ghost" data-act="quizbrowse">גלישה בשאלות, עם הפתרונות ←</button><button class="btn ghost" data-act="quizpractice">תרגול אחת-אחת, בלי טיימר ←</button></div>
-      <p class="lede" style="margin:0">בוחן 2: ${Q.filter(isQuiz2Q).length} שאלות סגורות על חוטים ומנעולים, מתוכן ${Q.filter(q=>isQuiz2Q(q)&&q.lec).length} שנכתבו לפי הרצאות 8–9.</p>
+      <p class="lede" style="margin:0">בוחן 2: ${Q.filter(isQuiz2Q).length} שאלות סגורות על חוטים ומנעולים, מתוכן ${Q.filter(q=>isQuiz2Q(q)&&q.lec).length} שנכתבו לפי ההרצאות והמעבדות.</p>
       <div class="bar" style="margin:0"><button class="btn ghost" data-act="quiz2practice">תרגול שאלות בוחן 2, בלי טיימר ←</button></div></div>
     <p class="lede" style="margin-top:14px">בוחן 1 בכיתה היה על וירטואליזציה: תהליכים, תזמון וזיכרון וירטואלי. בוחן 2 יהיה על מקביליות: חוטים, מנעולים וסנכרון.</p>`;
   return h;
@@ -736,7 +736,7 @@ HANDLERS.bquiz = b=>{ S.bquiz = b.dataset.v==='1'; save(); render(); };
 HANDLERS.quizbrowse = ()=>{ S.bquiz=true; save(); location.hash='browse'; };
 HANDLERS.quizpractice = ()=>{ S.topics=[...VIRT]; S.types=['mcq','tf']; S.only='q1'; S.pos=0; ORDER=null; S.order=null; save(); location.hash='practice'; };
 HANDLERS.qtopic = b=>{ if(S.qmode==='q2'){ S.qmode=null; S.qtopics=[]; } toggle(S.qtopics,b.dataset.v); save(); render(); };
-HANDLERS.qpreset = b=>{ S.qmode = b.dataset.p==='q2' ? 'q2' : null; S.qtopics = b.dataset.p==='all' ? TOPICS.map(t=>t[0]) : b.dataset.p==='q2' ? ['threads'] : [...VIRT]; save(); render(); };
+HANDLERS.qpreset = b=>{ S.qmode = b.dataset.p==='q2' ? 'q2' : null; S.qtopics = b.dataset.p==='all' ? TOPICS.map(t=>t[0]) : b.dataset.p==='q2' ? ['threads','sync'] : [...VIRT]; save(); render(); };
 HANDLERS.startquiz = ()=>{
   const q1 = S.qtopics.every(t=>VIRT.includes(t));   // only quiz-1 topics chosen: leave out replacement policies
   const pool = shuffle(S.qmode==='q2' ? Q.filter(isQuiz2Q) : Q.filter(q=>S.qtopics.includes(q.topic) && q.type!=='open' && !(q1 && q.notq1)));
@@ -917,7 +917,7 @@ function render(top){
   if(v.startsWith('t=')){ const t=decodeURIComponent(v.slice(2)); history.replaceState(null,'','#practice');
     if(TNAME[t]){ S.topics=[t]; S.types=TYPES.map(x=>x[0]); S.only='all'; S.pos=0; ORDER=null; S.order=null; save(); } v='practice'; }
   if(v.startsWith('q=')){ const id=decodeURIComponent(v.slice(2)); history.replaceState(null,'','#practice'); if(QID[id]) return openQ(id); v='practice'; }
-  if(v==='quiz2'){ S.qmode='q2'; S.qtopics=['threads']; save(); history.replaceState(null,'','#quiz'); v='quiz'; }
+  if(v==='quiz2'){ S.qmode='q2'; S.qtopics=['threads','sync']; save(); history.replaceState(null,'','#quiz'); v='quiz'; }
   if(!v) v='home';
   if(!VIEWS[v]) v='practice';
   CURVIEW = v;

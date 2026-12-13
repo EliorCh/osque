@@ -339,11 +339,11 @@ function renderText(text) {
 
 const B = window.BANK;
 const STUDY = 'https://eliorch.github.io/ossum/';
-const TPAGE = {"intro": "intro.html", "process": "processes.html", "sched": "scheduling.html", "signals": "signals.html", "redir": "redir.html", "memory": "vmem.html", "threads": "threads.html", "sync": "sync.html", "deadlock": "deadlock.html"};
+const TPAGE = {"intro": "intro.html", "process": "processes.html", "sched": "scheduling.html", "signals": "signals.html", "redir": "redir.html", "memory": "vmem.html", "threads": "threads.html", "sync": "sync.html", "deadlock": "deadlock.html", "disk": "disk.html", "fs": "vsfs.html"};
 const TOPICS = [
   ['intro','מבוא','פרק 1 · מבוא'],['process','תהליכים','פרק 3 · תהליכים'],['sched','תזמון','פרק 4 · תזמון'],
   ['signals','סיגנלים וזומבים','פרק 5 · זומבים וסיגנלים'],['redir','exec, הפניות וצינורות','פרק 6 · הפניות וצינורות'],['memory','זיכרון וירטואלי','פרק 7 · זיכרון וירטואלי'],
-  ['threads','חוטים ומנעולים','פרק 8 · מקביליות'],['sync','סנכרון','פרק 9 · סנכרון'],['deadlock','קיפאון','פרק 10 · באגים וקיפאון'],['disk','דיסקים, RAID ו-SSD',null],['fs','מערכות קבצים',null]];
+  ['threads','חוטים ומנעולים','פרק 8 · מקביליות'],['sync','סנכרון','פרק 9 · סנכרון'],['deadlock','קיפאון','פרק 10 · באגים וקיפאון'],['disk','דיסקים, RAID ו-SSD','פרק 11 · קלט/פלט ודיסקים'],['fs','מערכות קבצים','פרק 12 · מערכות קבצים']];
 const TNAME = Object.fromEntries(TOPICS.map(t=>[t[0],t[1]]));
 const TSTUDY = Object.fromEntries(TOPICS.map(t=>[t[0],t[2]]));
 const COVERED = TOPICS.filter(t=>t[2]).map(t=>t[0]);

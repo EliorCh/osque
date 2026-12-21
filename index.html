@@ -223,7 +223,7 @@ select,input[type=search]{font:inherit;border:1px solid var(--line);border-radiu
 </div></header>
 <main class="wrap" id="app"></main>
 
-<script src="bank.js?v=2bd84f9e"></script>
+<script src="bank.js?v=88ddd4b1"></script>
 <script>
 function escapeHtml(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -714,7 +714,7 @@ function quizView(){
   const q2 = S.qmode==='q2';
   const closed = t => Q.filter(q=>q.topic===t && q.type!=='open').length;
   let h = '<h1>סימולציית בוחן</h1><p class="lede">כמו הבוחן בכיתה: 5 שאלות אמריקאיות, חצי שעה. התשובות נחשפות רק כשמסיימים, ומי שעונה נכון על 3 מתוך 5 עובר את רף הבונוס.</p>';
-  h += q2 ? `<div class="notice"><b>בוחן 2 (מקביליות):</b> לפי הרצאות 8 ו-11, בערך ב-18.12 (כדאי לוודא במודל), באותו פורמט כמו בוחן 1. בהיקף: חוטים ו-pthread, race condition, מנעולים (פטרסון, TAS, CAS, fetch-and-add, ticket, TTAS, ALock), yield ו-futex, cache coherence, מנעול קוראים-כותבים, משתני תנאי, סמפורים, הפילוסופים הסועדים וקיפאון (ארבעת התנאים ואיך מונעים כל אחד). המאגר: ${Q.filter(isQuiz2Q).length} שאלות סגורות, מתוכן ${Q.filter(q=>isQuiz2Q(q)&&q.lec).length} שנכתבו לפי ההרצאות והמעבדות. הוא יתרחב אחרי כל הרצאה.</div>` : '<div class="notice"><b>היקף בוחן 1, לפי המרצה (הרצאה 7, 19.11):</b> כל מה שנלמד עד עכשיו, כולל התרגולים. בזיכרון וירטואלי: עד Swapping ו-page fault כולל, <b>בלי</b> מדיניות ההחלפה (OPT, FIFO, LRU, Clock). שאלות על מדיניות החלפה לא נכנסות כאן לבוחן כשבוחרים רק את נושאי בוחן 1, ומסומנות „לא בבוחן 1”. בוחני התרגול במודל ארוכים יותר (10 שאלות), אבל בבוחן עצמו יהיו 5.</div>';
+  h += q2 ? `<div class="notice"><b>בוחן 2 (מקביליות):</b> ביום חמישי, 24.12, בשיעור (מעבדה 8), באותו פורמט בדיוק כמו בוחן 1. המתרגל הבטיח שמנעול קוראים-כותבים, משתנה תנאי וסמפור יופיעו שלושתם. בוחן התרגול במודל: ניסיון ראשון עד יום שלישי, 22.12, בשעה 12:00, בשביל הבונוס. בהיקף: חוטים ו-pthread, race condition, מנעולים (פטרסון, TAS, CAS, fetch-and-add, ticket, TTAS, ALock), yield ו-futex, cache coherence, מנעול קוראים-כותבים, משתני תנאי, סמפורים, הפילוסופים הסועדים וקיפאון (ארבעת התנאים ואיך מונעים כל אחד). המאגר: ${Q.filter(isQuiz2Q).length} שאלות סגורות, מתוכן ${Q.filter(q=>isQuiz2Q(q)&&q.lec).length} שנכתבו לפי ההרצאות והמעבדות. סיכום החומר: <a href="https://eliorch.github.io/ossum/quiz2.html" target="_blank" rel="noopener">לקראת בוחן 2 ↗</a>.</div>` : '<div class="notice"><b>היקף בוחן 1, לפי המרצה (הרצאה 7, 19.11):</b> כל מה שנלמד עד עכשיו, כולל התרגולים. בזיכרון וירטואלי: עד Swapping ו-page fault כולל, <b>בלי</b> מדיניות ההחלפה (OPT, FIFO, LRU, Clock). שאלות על מדיניות החלפה לא נכנסות כאן לבוחן כשבוחרים רק את נושאי בוחן 1, ומסומנות „לא בבוחן 1”. בוחני התרגול במודל ארוכים יותר (10 שאלות), אבל בבוחן עצמו יהיו 5.</div>';
   h += `<div class="panel" style="display:grid;gap:14px">
     <div class="frow"><span class="flabel">נושאים</span>${TOPICS.map(t=>`<button class="chip tc t-${t[0]}${VIRT.includes(t[0])?'':' later'}" data-act="qtopic" data-v="${t[0]}" aria-pressed="${!q2 && S.qtopics.includes(t[0])}">${esc(t[1])}<span class="n">${closed(t[0])}</span></button>`).join('')}</div>
     <div class="frow"><span class="flabel">בחירה מהירה</span><button class="chip" data-act="qpreset" data-p="virt" aria-pressed="${!q2 && S.qtopics.length===VIRT.length && VIRT.every(t=>S.qtopics.includes(t))}">בוחן 1 · וירטואליזציה</button><button class="chip" data-act="qpreset" data-p="q2" aria-pressed="${q2}">בוחן 2 · מקביליות</button><button class="chip" data-act="qpreset" data-p="all">כל הנושאים</button></div>
@@ -724,7 +724,7 @@ function quizView(){
     <div class="panel" style="display:grid;gap:10px;margin-top:14px"><h2 style="margin:0">בלי סימולציה</h2>
       <p class="lede" style="margin:0">כל ${Q.filter(isQuizQ).length} השאלות שמתאימות לבוחן 1, כולל ${Q.filter(q=>isQuizQ(q)&&q.conv).length} גרסאות אמריקאיות של שאלות פתוחות ממבחני עבר ו-${Q.filter(q=>isQuizQ(q)&&q.lec).length} שאלות שנכתבו לפי ההרצאות.</p>
       <div class="bar" style="margin:0"><button class="btn ghost" data-act="quizbrowse">גלישה בשאלות, עם הפתרונות ←</button><button class="btn ghost" data-act="quizpractice">תרגול אחת-אחת, בלי טיימר ←</button></div>
-      <p class="lede" style="margin:0">בוחן 2: ${Q.filter(isQuiz2Q).length} שאלות סגורות על חוטים ומנעולים, מתוכן ${Q.filter(q=>isQuiz2Q(q)&&q.lec).length} שנכתבו לפי ההרצאות והמעבדות.</p>
+      <p class="lede" style="margin:0">בוחן 2: ${Q.filter(isQuiz2Q).length} שאלות סגורות על מקביליות וסנכרון, מתוכן ${Q.filter(q=>isQuiz2Q(q)&&q.lec).length} שנכתבו לפי ההרצאות והמעבדות.</p>
       <div class="bar" style="margin:0"><button class="btn ghost" data-act="quiz2practice">תרגול שאלות בוחן 2, בלי טיימר ←</button></div></div>
     <p class="lede" style="margin-top:14px">בוחן 1 בכיתה היה על וירטואליזציה: תהליכים, תזמון וזיכרון וירטואלי. בוחן 2 יהיה על מקביליות: חוטים, מנעולים וסנכרון.</p>`;
   return h;
